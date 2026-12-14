@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Magertekno">
+  <rect width="512" height="512" fill="#FFC42E"/>
+  <g transform="translate(256 256) scale(1.1) translate(-256 -268)" fill="none" stroke-linecap="round">
+    <path d="M112 152V384M400 152V384" stroke="#2B1140" stroke-width="68"/>
+    <path d="M112 152C176 374 336 374 400 152" stroke="#FF4B3A" stroke-width="68"/>
+    <circle cx="256" cy="212" r="56" fill="#2B1140"/>
+    <path d="M224 212q11 13 22 0M266 212q11 13 22 0" stroke="#FFC42E" stroke-width="8"/>
+  </g>
+</svg>
