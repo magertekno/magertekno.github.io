@@ -9,92 +9,43 @@
 <meta property="og:description" content="Kamu rebahan, teknologi yang jalan.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://magertekno.github.io/">
-<meta property="og:image" content="https://magertekno.github.io/assets/og.png">
+<meta property="og:image" content="https://magertekno.github.io/assets/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFC42E" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#2B1140" media="(prefers-color-scheme:dark)">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;800&family=Roboto+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#isi">Langsung ke isi</a>
 
-<div class="hero">
+<div class="hero" id="hero">
+  <canvas id="ascii" aria-hidden="true"></canvas>
   <header class="wrap">
-    <a class="brand" href="/" aria-label="Magertekno, beranda">
-      <svg viewBox="70 110 372 310" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="68"><path class="ink" d="M112 152V384M400 152V384"/><path class="red" d="M112 152C176 374 336 374 400 152"/></g><circle class="inkf" cx="256" cy="212" r="56"/></svg>
-      magertekno
-    </a>
+    <a class="brand" href="/" aria-label="Magertekno, beranda"><svg class="kucing" viewBox="62 88 388 352" aria-hidden="true"><path d="M108 108L208 166Q256 154 304 166L404 108Q430 196 430 272C430 374 352 420 256 420S82 374 82 272Q82 196 108 108Z" class="k1"/><path d="M204 252V196L256 236L308 196V252" class="k2"/><path d="M124 290q34 36 68 0M320 290q34 36 68 0" class="k3"/><path d="M238 326H274L256 346Z" class="k4"/><path d="M220 368q18 20 36 0q18 20 36 0" class="k5"/></svg></a>
     <nav aria-label="Utama"><a href="#karya">Yang kami buat</a><a href="#cara">Cara kerja</a><a href="#proyek">Proyek</a><a href="https://github.com/magertekno">GitHub</a></nav>
   </header>
-
-  <main id="isi" class="wrap intro">
-    <h1>Kamu rebahan, teknologi yang jalan.</h1>
-    <div>
+  <main id="isi" class="wrap stage">
+    <div id="wm" aria-hidden="true"></div>
+    <div id="copy">
+      <h1>Kamu rebahan, teknologi yang jalan.</h1>
       <p>Magertekno membuat solusi, inovasi, dan karya kreatif tanpa batas untuk pekerjaan yang malas kamu ulangi.</p>
       <a class="btn" href="https://github.com/magertekno/magertekno/issues/new/choose">Ajukan ide</a>
+      <p id="say" role="status">Kucingnya memperhatikan kamu.</p>
+      <div class="sets" id="sets" role="group" aria-label="Pilih karakter ASCII"></div>
     </div>
+    <button id="cat" type="button" aria-label="Colek kucing ASCII"></button>
   </main>
-
-  <div class="scene">
-    <svg id="scene" viewBox="0 0 1200 520" role="img" aria-label="Seseorang tidur di hammock yang membentuk huruf M, sementara robot kecil membawa minuman, menyiram tanaman, dan mengantar paket.">
-      <circle class="sun" cx="905" cy="170" r="150"/>
-      <path class="far" d="M-1600 520V380C-1200 300 -900 420 -500 370S-150 440 0 400C150 330 290 350 420 392S720 330 880 372 1090 320 1200 350 1600 420 1900 360 2400 340 2800 390V520Z"/>
-      <path class="ground" d="M-1600 452H2800V600H-1600Z"/>
-
-      <!-- tanaman + lengan penyiram -->
-      <g class="m m2">
-        <path class="leafs" d="M92 404C50 392 40 340 54 306 88 322 106 360 92 404ZM96 404C92 352 112 300 152 286 160 334 138 384 96 404ZM96 406C120 372 158 360 186 368 176 398 138 414 96 406Z"/>
-        <path class="red-f" d="M56 400H136L126 456H66Z"/><path class="shade" d="M108 400H136L126 456H100Z"/>
-        <g class="ink-s" fill="none" stroke-linecap="round" stroke-width="14"><path d="M262 452V330"/><g class="arm"><path d="M262 330L206 262"/><path class="spout" d="M206 262L176 270" stroke-width="22"/><g class="drops"><circle cx="166" cy="292" r="5"/><circle cx="152" cy="312" r="5"/><circle cx="164" cy="334" r="5"/></g></g></g>
-        <circle class="red-f" cx="262" cy="330" r="13"/><path class="ink-f" d="M226 438H298V456H226Z"/>
-      </g>
-
-      <!-- M raksasa -->
-      <path class="ink-s post" d="M368 92V470M832 92V470" fill="none" stroke-width="62" stroke-linecap="round"/>
-      <g id="sway">
-        <g id="body">
-          <path class="ink-s" id="legs" fill="none" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle class="ink-f" id="head" r="50"/>
-          <g id="face"><path class="eye" d="M-28 2q10 12 20 0M8 2q10 12 20 0" fill="none" stroke-width="6" stroke-linecap="round"/></g>
-        </g>
-        <path id="ham" class="red-s" fill="none" stroke-width="62" stroke-linecap="round"/>
-        <path id="stripe" class="stripe" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 20"/>
-      </g>
-      <g id="zzz" class="ink-f"><text x="0" y="0">z</text><text x="30" y="-28">z</text><text x="68" y="-62">z</text></g>
-
-      <!-- robot pembawa minum -->
-      <g class="m m1"><g class="roam">
-        <ellipse class="shade" cx="600" cy="466" rx="62" ry="6"/>
-        <path class="ink-f" d="M548 456V432A52 30 0 0 1 652 432V456Z"/>
-        <circle class="eye-f" cx="618" cy="432" r="6"/><circle class="eye-f" cx="638" cy="432" r="6"/>
-        <path class="ink-s" d="M580 408V384M556 384H606" fill="none" stroke-width="7" stroke-linecap="round"/>
-        <path class="paper-f" d="M564 346H600L595 381H569Z"/><path class="red-f" d="M566 358H598L595 381H569Z"/><path class="ink-s" d="M586 346L594 328" fill="none" stroke-width="4" stroke-linecap="round"/>
-      </g></g>
-
-      <!-- ban berjalan -->
-      <g class="m m3">
-        <g class="boxes"><path class="paper-f" d="M925 362H979V416H925Z"/><path class="red-f" d="M946 362H958V416H946Z"/><path class="paper-f" d="M1045 362H1099V416H1045Z"/><path class="red-f" d="M1066 362H1078V416H1066Z"/><path class="paper-f" d="M1165 362H1219V416H1165Z"/><path class="red-f" d="M1186 362H1198V416H1186Z"/><path class="paper-f" d="M1285 362H1339V416H1285Z"/><path class="red-f" d="M1306 362H1318V416H1306Z"/><path class="paper-f" d="M1405 362H1459V416H1405Z"/><path class="red-f" d="M1426 362H1438V416H1426Z"/><path class="paper-f" d="M1525 362H1579V416H1525Z"/><path class="red-f" d="M1546 362H1558V416H1546Z"/><path class="paper-f" d="M1645 362H1699V416H1645Z"/><path class="red-f" d="M1666 362H1678V416H1666Z"/><path class="paper-f" d="M1765 362H1819V416H1765Z"/><path class="red-f" d="M1786 362H1798V416H1786Z"/><path class="paper-f" d="M1885 362H1939V416H1885Z"/><path class="red-f" d="M1906 362H1918V416H1906Z"/><path class="paper-f" d="M2005 362H2059V416H2005Z"/><path class="red-f" d="M2026 362H2038V416H2026Z"/><path class="paper-f" d="M2125 362H2179V416H2125Z"/><path class="red-f" d="M2146 362H2158V416H2146Z"/><path class="paper-f" d="M2245 362H2299V416H2245Z"/><path class="red-f" d="M2266 362H2278V416H2266Z"/><path class="paper-f" d="M2365 362H2419V416H2365Z"/><path class="red-f" d="M2386 362H2398V416H2386Z"/><path class="paper-f" d="M2485 362H2539V416H2485Z"/><path class="red-f" d="M2506 362H2518V416H2506Z"/><path class="paper-f" d="M2605 362H2659V416H2605Z"/><path class="red-f" d="M2626 362H2638V416H2626Z"/><path class="paper-f" d="M2725 362H2779V416H2725Z"/><path class="red-f" d="M2746 362H2758V416H2746Z"/></g>
-        <path class="ink-f" d="M2800 416H924V452H2800Z"/><g><circle class="eye-f" cx="1010" cy="434" r="7"/><circle class="eye-f" cx="1070" cy="434" r="7"/><circle class="eye-f" cx="1130" cy="434" r="7"/><circle class="eye-f" cx="1190" cy="434" r="7"/><circle class="eye-f" cx="1250" cy="434" r="7"/><circle class="eye-f" cx="1310" cy="434" r="7"/><circle class="eye-f" cx="1370" cy="434" r="7"/><circle class="eye-f" cx="1430" cy="434" r="7"/><circle class="eye-f" cx="1490" cy="434" r="7"/><circle class="eye-f" cx="1550" cy="434" r="7"/><circle class="eye-f" cx="1610" cy="434" r="7"/><circle class="eye-f" cx="1670" cy="434" r="7"/><circle class="eye-f" cx="1730" cy="434" r="7"/><circle class="eye-f" cx="1790" cy="434" r="7"/><circle class="eye-f" cx="1850" cy="434" r="7"/><circle class="eye-f" cx="1910" cy="434" r="7"/><circle class="eye-f" cx="1970" cy="434" r="7"/><circle class="eye-f" cx="2030" cy="434" r="7"/><circle class="eye-f" cx="2090" cy="434" r="7"/><circle class="eye-f" cx="2150" cy="434" r="7"/><circle class="eye-f" cx="2210" cy="434" r="7"/><circle class="eye-f" cx="2270" cy="434" r="7"/><circle class="eye-f" cx="2330" cy="434" r="7"/><circle class="eye-f" cx="2390" cy="434" r="7"/><circle class="eye-f" cx="2450" cy="434" r="7"/><circle class="eye-f" cx="2510" cy="434" r="7"/><circle class="eye-f" cx="2570" cy="434" r="7"/><circle class="eye-f" cx="2630" cy="434" r="7"/><circle class="eye-f" cx="2690" cy="434" r="7"/><circle class="eye-f" cx="2750" cy="434" r="7"/></g>
-        <path class="ink-f" d="M896 456V348A24 24 0 0 1 920 324H966A24 24 0 0 1 990 348V456Z"/><circle class="red-f" cx="943" cy="362" r="13"/><path class="ink-s" d="M943 324V300" fill="none" stroke-width="8" stroke-linecap="round"/><circle class="red-f" cx="943" cy="294" r="9"/>
-      </g>
-    </svg>
-  </div>
-  <div class="dial"><div class="wrap">
-    <label for="lv">Tingkat mager</label>
-    <input id="lv" type="range" min="0" max="100" value="75" aria-describedby="say">
-    <output id="say" for="lv">Rebahan. Tiga mesin bekerja.</output>
-  </div></div>
 </div>
 
 <section id="karya" class="trio" aria-label="Yang kami buat">
-  <article class="t1"><svg viewBox="0 0 320 220" aria-hidden="true"><path class="a" d="M60 50V180M260 50V180"/><path class="b" d="M60 50C104 200 216 200 260 50"/><path class="tick" d="M118 72L150 102 206 40"/></svg><h2>Solusi</h2><p>Mulai dari pekerjaan yang paling sering kamu ulang, lalu cari cara paling ringkas untuk menyelesaikannya.</p></article>
-  <article class="t2"><svg viewBox="0 0 320 220" aria-hidden="true"><path class="a" d="M60 50V180M260 50V180"/><path class="b" d="M60 50C104 200 216 200 260 50"/><circle class="c" cx="160" cy="62" r="34"/><path class="ray" d="M160 14V2M112 30L102 20M208 30L218 20"/><path class="base" d="M148 104H172"/></svg><h2>Inovasi</h2><p>Kalau cara lama memang lambat, kami coba cara baru. Purwarupa kecil dulu, disempurnakan sambil dipakai.</p></article>
-  <article class="t3"><svg viewBox="0 0 320 220" aria-hidden="true"><path class="a" d="M60 50V180M260 50V180"/><path class="b" d="M60 50C104 200 216 200 260 50"/><circle class="c" cx="160" cy="84" r="26"/><path class="sq" d="M108 22H144V58H108Z" transform="rotate(-12 126 40)"/><path class="c" d="M196 14L220 56H172Z"/></svg><h2>Kreativitas</h2><p>Alat yang berguna juga boleh menyenangkan. Bentuk, kata, dan gerak kami garap seserius kodenya.</p></article>
+  <article class="t1"><canvas data-mini="solusi" data-colors="#2B1140 #fff #8E1B20" aria-hidden="true"></canvas><h2>Solusi</h2><p>Mulai dari pekerjaan yang paling sering kamu ulang, lalu cari cara paling ringkas untuk menyelesaikannya.</p></article>
+  <article class="t2"><canvas data-mini="inovasi" data-colors="#2B1140 #FF4B3A #2B1140" aria-hidden="true"></canvas><h2>Inovasi</h2><p>Kalau cara lama memang lambat, kami coba cara baru. Purwarupa kecil dulu, disempurnakan sambil dipakai.</p></article>
+  <article class="t3"><canvas data-mini="kreativitas" data-colors="#FFC42E #fff #B685E0" aria-hidden="true"></canvas><h2>Kreativitas</h2><p>Alat yang berguna juga boleh menyenangkan. Bentuk, kata, dan gerak kami garap seserius kodenya.</p></article>
 </section>
 
 <section id="cara" class="how"><div class="wrap">
@@ -118,9 +69,11 @@
   <div><p>Ceritakan di GitHub. Cukup tulis apa yang kamu ulang terus dan hasil yang kamu mau.</p>
   <a class="btn" href="https://github.com/magertekno/magertekno/issues/new/choose">Ajukan ide</a></div>
 </div>
-<svg class="foot" viewBox="0 0 1200 200" aria-hidden="true"><path d="M300 60V240M900 60V240" class="fp"/><path d="M300 60C430 220 770 220 900 60" class="fh"/><circle cx="600" cy="72" r="46" class="fd"/><path class="fe" d="M573 73q10 12 20 0M607 73q10 12 20 0"/></svg>
+<svg class="foot kucing" viewBox="62 88 388 228" aria-hidden="true"><path d="M108 108L208 166Q256 154 304 166L404 108Q430 196 430 272C430 374 352 420 256 420S82 374 82 272Q82 196 108 108Z" class="k1"/><path d="M204 252V196L256 236L308 196V252" class="k2"/><path d="M124 290q34 36 68 0M320 290q34 36 68 0" class="k3"/><path d="M238 326H274L256 346Z" class="k4"/><path d="M220 368q18 20 36 0q18 20 36 0" class="k5"/></svg>
 </section>
 <footer><div class="wrap"><span>Magertekno</span><a href="https://github.com/magertekno">GitHub</a><a href="https://github.com/magertekno/magertekno/tree/main/logo">Logo</a><a href="https://github.com/magertekno/magertekno.github.io">Kode situs ini</a></div></footer>
-<script src="app.js"></script>
+<script src="ascii.js?v=2"></script>
+<script src="hero.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
